@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Class 1st Hindi Book </title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #111;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding-top: 20px;
+    }
+
+    .page-title {
+        color: #fff;
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .slider-container {
+        position: relative;
+        width: 90%;
+        max-width: 620px;
+        overflow: hidden;
+        border-radius: 15px;
+        background: #000;
+    }
+
+    .slides {
+        display: flex;
+        transition: transform 0.35s ease;
+        touch-action: pan-y;
+    }
+
+    .slides img {
+        width: 100%;
+        flex-shrink: 0;
+        object-fit: cover;
+        height: 800px;
+    }
+
+    .arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0,0,0,0.4);
+        color: white;
+        border: none;
+        font-size: 30px;
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 50%;
+        z-index: 10;
+    }
+
+    #prev { left: 10px; }
+    #next { right: 10px; }
+
+    .dots {
+        position: absolute;
+        bottom: 12px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .dot {
+        height: 10px;
+        width: 10px;
+        background: #777;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .dot.active {
+        background: white;
+        width: 22px;
+        border-radius: 10px;
+    }
+
+    .back-home {
+        margin-top: 20px;
+        text-decoration: none;
+    }
+
+    .back-button {
+        background: #fff;
+        color: #000;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .back-button:hover {
+        background: #ddd;
+    }
+</style>
+</head>
+
+<body>
+
+<h1 class="page-title">Class 1st Hindi Book</h1>
+
+<div class="slider-container">
+    <div class="slides" id="slideWrapper"></div>
+    <button id="prev" class="arrow">&#10094;</button>
+    <button id="next" class="arrow">&#10095;</button>
+    <div class="dots" id="dots"></div>
+</div>\
+
+ <a href="https://abcdinfokids.blogspot.com/">Home</a>
+
+<script>
+const totalImages = 32;
+const wrapper = document.getElementById("slideWrapper");
+const dotsContainer = document.getElementById("dots");
+
+for (let i = 1; i <= totalImages; i++) {
+    wrapper.innerHTML += `<img src="${i}.jpg" alt="Image ${i}">`;
+    dotsContainer.innerHTML += `<div class="dot"></div>`;
+}
+
+const dots = document.querySelectorAll(".dot");
+let index = 0;
+
+function updateSlide() {
+    wrapper.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach(d => d.classList.remove("active"));
+    dots[index].classList.add("active");
+}
+updateSlide();
+
+document.getElementById("next").onclick = () => {
+    index = (index + 1) % totalImages;
+    updateSlide();
+};
+
+document.getElementById("prev").onclick = () => {
+    index = (index - 1 + totalImages) % totalImages;
+    updateSlide();
+};
+
+dots.forEach((dot, i) => {
+    dot.onclick = () => {
+        index = i;
+        updateSlide();
+        resetAutoPlay();
+    };
+});
+
+let autoPlaySpeed = 4000;
+let autoPlay = setInterval(() => {
+    index = (index + 1) % totalImages;
+    updateSlide();
+}, autoPlaySpeed);
+
+function resetAutoPlay() {
+    clearInterval(autoPlay);
+    autoPlay = setInterval(() => {
+        index = (index + 1) % totalImages;
+        updateSlide();
+    }, autoPlaySpeed);
+}
+
+let startX = 0;
+wrapper.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+wrapper.addEventListener("touchend", e => {
+    let endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) document.getElementById("next").click();
+    if (endX - startX > 50) document.getElementById("prev").click();
+    resetAutoPlay();
+});
+</script>
+
+</body>
+</html>
